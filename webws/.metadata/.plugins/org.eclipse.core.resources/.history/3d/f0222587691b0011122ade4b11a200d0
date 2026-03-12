@@ -1,0 +1,26 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+
+<body>
+	
+    <%
+        String[] sports = request.getParameterValues("sport");
+    	if(sports == null){			%>
+    		<h1>취미가 없으신가보네요.</h1>
+    <%	}else{				%>
+    <h1>당신이 선택한 스포츠는 </h1>
+    <%
+        for (String hobby : sports) {%>
+            <h1><%= hobby %></h1>
+	<%  }	%>
+	<h1>입니다.</h1>
+    <%}		%>
+</body>
+
+</html>

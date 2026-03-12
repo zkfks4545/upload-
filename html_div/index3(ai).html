@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>site</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      header {
+        background: #1f1f1f;
+      }
+
+      .navbar {
+        max-width: 1200px;
+        margin: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 20px;
+      }
+
+      /* 로고 */
+      .logo {
+        color: white;
+        font-size: 22px;
+        font-weight: bold;
+        padding: 18px 0;
+      }
+
+      /* 메뉴 */
+      .menu {
+        list-style: none;
+        display: flex;
+      }
+
+      .menu > li {
+        position: relative;
+      }
+
+      .menu > li > a {
+        display: block;
+        padding: 18px 35px;
+        color: white;
+        text-decoration: none;
+        transition: background 0.3s;
+      }
+
+      .menu > li:hover > a {
+        background: #333;
+      }
+
+      /* 드롭다운 */
+      .dropdown {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        min-width: 180px;
+        background: white;
+        display: none;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .dropdown li {
+        list-style: none;
+      }
+
+      .dropdown a {
+        display: block;
+        padding: 12px 18px;
+        color: #333;
+        text-decoration: none;
+        transition: background 0.2s;
+      }
+
+      .dropdown a:hover {
+        background: #f2f2f2;
+      }
+
+      /* hover 시 표시 */
+      .menu li:hover .dropdown {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="logo">site</div>
+
+        <ul class="menu">
+          <li>
+            <a href="#">홈</a>
+            <ul class="dropdown">
+              <li><a href="#">메인페이지</a></li>
+              <li><a href="#">공지사항</a></li>
+              <li><a href="#">이벤트</a></li>
+            </ul>
+          </li>
+
+          <li>
+            <a href="#">서비스</a>
+            <ul class="dropdown">
+              <li><a href="#">웹 개발</a></li>
+              <li><a href="#">앱 개발</a></li>
+              <li><a href="#">UI/UX 디자인</a></li>
+            </ul>
+          </li>
+
+          <li>
+            <a href="#">문의</a>
+            <ul class="dropdown">
+              <li><a href="#">고객센터</a></li>
+              <li><a href="#">1:1 문의</a></li>
+              <li><a href="#">오시는 길</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </header>
+  </body>
+</html>

@@ -1,0 +1,43 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<%
+	int x = Integer.parseInt(request.getParameter("cal"));
+	String calc = request.getParameter("addr");
+	String result ="", xstr = "";
+	double rs;
+	xstr = String.format("%.1f ", x);
+	
+	switch(calc){
+	case "length":
+		rs = x/2.54;
+		result = String.format("%1 inch", rs);
+		xstr += "cm";
+		break;
+	case "place":
+		rs = x/3.306;
+		result = String.format("%1 평", rs);
+		xstr += "M^2";
+		break;
+	case "temp":
+		rs = (x*1.8)+32;
+		result = String.format("%1 °F", rs);
+		xstr += "°C";
+		break;
+	case "fast":
+		rs = x/1.609;
+		result = String.format("%1 mi/h", rs);
+		xstr += "km/h";
+		break;
+	}
+	
+	
+%>
+</body>
+</html>

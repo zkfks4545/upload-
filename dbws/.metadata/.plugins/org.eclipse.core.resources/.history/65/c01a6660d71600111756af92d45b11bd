@@ -1,0 +1,47 @@
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+import java.util.Scanner;
+
+public class DelectMain3 {
+	public static void main(String[] args) throws SQLException {
+		//삭제하는건 좋은데 
+		//누구를 지울 수 있는지 리스트업
+		
+		Connection con = null;
+		PreparedStatement pstmt = null;
+		
+		Scanner sc = new Scanner(System.in);
+		
+		try {
+			String url = "jdbc:oracle:thin:@192.168.0.57:1521:xe";
+			con = DriverManager.getConnection(url, "c##js1004", "js1004");
+			System.out.println("연결 성공");
+			
+			String sql = "select * from student_db order by s_no";
+			
+			pstmt = con.prepareStatement(sql);
+			
+			System.out.println("삭제할 이름?");
+			int no = sc.nextInt();
+			pstmt.setInt(1, no);
+			
+			while () {
+				
+			}
+			
+			sql = "delete student_db where s_no = ?";
+			pstmt = con.prepareStatement(sql);
+			if (pstmt.executeUpdate() == 1) {
+				System.out.println("삭제 성공!");
+			}
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		} finally {
+			pstmt.close();
+			con.close();
+		}
+	}
+}

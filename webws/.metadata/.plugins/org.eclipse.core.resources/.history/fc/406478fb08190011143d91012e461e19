@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<!-- 
+			로그인 성공!
+			id, pw - 로그인성공
+			id -> 존재하지 않는 회원입니다
+			pw - 비번오류
+	
+	
+			결과메세지는 빨간색
+	
+	
+	
+	 -->
+	<form action="Login" method="get">
+		ID <input name="id"> <br>
+		PW <input name="pw"> <br>
+		<button>login</button>
+	</form>
+
+
+
+
+
+</body>
+</html>

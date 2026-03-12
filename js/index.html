@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1 id="hhh"><a href="https://www.naver.com"> 네이버로 이동합니다.</a></h1>
+    <h1 onclick="location.href = 'https://www.naver.com'">
+      여길 눌러도 네이버로
+    </h1>
+    <script>
+      //   alert("aaaaa");
+      // 주석이에용
+      /*
+    이것도 되고
+    자바스크립트 = 프로그래밍 언어
+    -웹 브라우저에서 동작
+    React+TS까지 같이 배우면 더 좋음.
+    */
+      const hhh = document.getElementById("hhh");
+      // alert(hhh);
+      // alert();
+    </script>
+    <!-- <script src="js01.js"></script>
+    <script src="js02.js"></script>
+    <script src="js03.js"></script> -->
+    <!-- <script src="js04.js"></script> -->
+    <!-- <script src="js05.js"></script> -->
+    <script src="js08.js"></script>
+    <button onclick="printInfo()">ㅎㅅㅎ 이름, 나이</button>
+    <br />
+    <button onclick="print2Dan()">2단 출력</button>
+    <br />
+    <button ondblclick="add(1, 2)">더하기</button>
+    <br />
+    <button onclick="printDan(9)">구구단</button>
+    <br />
+    <input type="text" id="i" /><button onclick="printDan2(i)">단</button>
+
+    <form name="myForm" onsubmit="return gugudan3();">
+      <input type="text" name="myInput" id="i2" />
+      <button>단 출력</button>
+    </form>
+
+    <button
+      id="b1"
+      style="
+        background-color: black;
+        color: white;
+        width: 180px;
+        height: 80px;
+        font-size: 20pt;
+        letter-spacing: 5px;
+      "
+      onclick="
+        const b = document.getElementById('b1');
+        if (b.style.backgroundColor == 'black') {
+          b.style.backgroundColor = 'lightgreen';
+          b.style.color = 'black';
+          b.style.width = '200px';
+          b.style.height = '100px';
+          b.style.fontSize = '30pt';
+          b.style.letterSpacing = '10px';
+        } else {
+          b.style.backgroundColor = 'black';
+          b.style.color = 'white';
+          b.style.width = '180px';
+          b.style.height = '80px';
+          b.style.fontSize = '20pt';
+          b.style.letterSpacing = '5px';
+        }
+      ">
+      눌러
+    </button>
+    <button
+      id="b2"
+      style="
+        background-color: black;
+        color: white;
+        width: 180px;
+        height: 80px;
+        font-size: 20pt;
+        letter-spacing: 5px;
+      "
+      onclick="
+        const c = document.getElementById('b2');
+        c.style.backgroundColor = 'cyan';
+        c.style.color = 'black';
+        c.style.width = '200px';
+        c.style.height = '100px';
+        c.style.fontSize = '30pt';
+        c.style.letterSpacing = '10px';
+      ">
+      눌러
+    </button>
+    <button
+      style="
+        background-color: black;
+        color: white;
+        width: 180px;
+        height: 80px;
+        font-size: 20pt;
+        letter-spacing: 5px;
+      "
+      onclick="
+        this.style.backgroundColor = 'orange';
+        this.style.color = 'black';
+        this.style.width = '200px';
+        this.style.height = '100px';
+        this.style.fontSize = '30pt';
+        this.style.letterSpacing = '10px';
+      ">
+      눌러
+    </button>
+  </body>
+  <script>
+    // 콜백함수
+    // => 화살표 함수
+    document.getElementById("b2").addEventListener("click", () => {
+      console.log("you! clicked btn!");
+    });
+  </script>
+</html>

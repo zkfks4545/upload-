@@ -1,0 +1,7 @@
+package com.js.attr;
+
+public class Model {
+	public static void getChange() {
+		
+	}
+}

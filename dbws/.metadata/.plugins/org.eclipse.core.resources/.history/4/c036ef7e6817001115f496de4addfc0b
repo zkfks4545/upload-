@@ -1,0 +1,71 @@
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Scanner;
+
+public class UpdateMain4 {
+	public static void main(String[] args) throws SQLException {
+		
+		// s를 입력하면 이름에 포함된 사람들의 나이를 받아서 출력
+		
+		Connection con = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		
+		Scanner sc = new Scanner(System.in);
+		
+		try {
+			String url = "jdbc:oracle:thin:@192.168.0.57:1521:xe";
+			con = DriverManager.getConnection(url, "c##js1004", "js1004");
+			System.out.println("연결 성공");
+			
+			
+			System.out.println("검색할 이름을 입력(포함)");
+			String name = sc.next();
+			String sql = "select * from student_db where s_name like '%"+name +"%'";
+			pstmt = con.prepareStatement(sql);
+			rs = pstmt.executeQuery();
+			
+			Map<Integer, String> map = new HashMap<Integer, String>();
+			
+			while (rs.next()) {
+				int id = rs.getInt(1);
+				String name1 = rs.getString(2);
+				System.out.printf("%d] name = [%s] age = %d address = %s\n", id, name1, 
+						rs.getInt(3), rs.getString(4));
+				map.put(id, name);
+				System.out.println("-----------------------------------");
+			}
+			
+			
+			String updateSQL = "update student_db set s_age = ? where s_name like '%'||?||'%'";
+			pstmt = con.prepareStatement(updateSQL);
+			rs = pstmt.executeQuery();
+			
+			System.out.println("이름를 입력하세요");
+			String name2 = sc.next();
+			pstmt.setString(2, name2);
+			
+			System.out.println("나이를 입력하세요");
+			int age = sc.nextInt();
+			pstmt.setInt(1, age);
+			
+			
+			if (pstmt.executeUpdate() == 1) {
+				System.out.println("수정완료!");
+			}
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		} finally {
+			rs.close();
+			pstmt.close();
+			con.close();
+		}
+		
+	}
+}

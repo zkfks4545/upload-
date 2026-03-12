@@ -1,0 +1,19 @@
+INDEX VERSION 1.4+C:\kim\webws\.metadata\.plugins\org.eclipse.wst.jsdt.core\indexes
+4178418977.index
+3357647077.index
+3946060510.index
+1469728162.index
+2628583883.index
+1338268211.index
+3819497397.index
+1307668579.index
+2572615380.index
+2084892623.index
+2719911623.index
+1954303142.index
+3677890148.index
+453355257.index
+744325011.index
+3941479.index
+524696204.index
+3867685941.index

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Real Animated Dialog</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+      }
+
+      button {
+        padding: 10px 16px;
+        border: none;
+        border-radius: 6px;
+        background: #4caf50;
+        color: white;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      button:hover {
+        background: #45a049;
+      }
+
+      dialog {
+        border: none;
+        border-radius: 14px;
+        padding: 30px;
+        width: 340px;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+        opacity: 0;
+        transform: scale(0.8);
+      }
+
+      /* 등장 애니메이션 */
+      dialog[open]:not(.closing) {
+        animation: modalIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      }
+
+      /* 닫힘 애니메이션 */
+      dialog.closing {
+        animation: modalOut 0.25s ease forwards;
+      }
+
+      @keyframes modalIn {
+        0% {
+          opacity: 0;
+          transform: translateY(-60px) scale(0.8);
+        }
+        60% {
+          opacity: 1;
+          transform: translateY(10px) scale(1.05);
+        }
+        100% {
+          transform: translateY(0) scale(1);
+          opacity: 1;
+        }
+      }
+
+      @keyframes modalOut {
+        from {
+          opacity: 1;
+          transform: scale(1);
+        }
+        to {
+          opacity: 0;
+          transform: scale(0.8);
+        }
+      }
+
+      /* backdrop 애니메이션 */
+      dialog::backdrop {
+        background: rgba(0, 0, 0, 0);
+      }
+
+      dialog[open]:not(.closing)::backdrop {
+        animation: backdropIn 0.3s forwards;
+      }
+
+      dialog.closing::backdrop {
+        animation: backdropOut 0.25s forwards;
+      }
+
+      @keyframes backdropIn {
+        from {
+          background: rgba(0, 0, 0, 0);
+        }
+        to {
+          background: rgba(0, 0, 0, 0.5);
+        }
+      }
+
+      @keyframes backdropOut {
+        from {
+          background: rgba(0, 0, 0, 0.5);
+        }
+        to {
+          background: rgba(0, 0, 0, 0);
+        }
+      }
+
+      .close-btn {
+        margin-top: 20px;
+        background: #f44336;
+      }
+
+      .close-btn:hover {
+        background: #d32f2f;
+      }
+    </style>
+  </head>
+  <body>
+    <button id="openBtn">모달 열기</button>
+
+    <dialog id="modal">
+      <p>떨어지면서 바운스하고, 닫힐 때도 부드럽게 사라집니다.</p>
+      <button class="close-btn" id="closeBtn">닫기</button>
+    </dialog>
+
+    <script>
+      const modal = document.getElementById("modal");
+      const openBtn = document.getElementById("openBtn");
+      const closeBtn = document.getElementById("closeBtn");
+
+      openBtn.addEventListener("click", () => {
+        modal.classList.remove("closing");
+        modal.showModal();
+      });
+
+      function closeWithAnimation() {
+        modal.classList.add("closing");
+        modal.addEventListener(
+          "animationend",
+          () => {
+            modal.close();
+            modal.classList.remove("closing");
+          },
+          { once: true },
+        );
+      }
+
+      closeBtn.addEventListener("click", closeWithAnimation);
+
+      modal.addEventListener("cancel", (e) => {
+        e.preventDefault(); // ESC 기본 닫기 막기
+        closeWithAnimation();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+{
+	"folders": [
+		{
+			"name": "kim",
+			"path": ".."
+		},
+		{
+			"name": "새 폴더",
+			"path": "../../Users/soldesk/새 폴더"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "kim"
+	}
+}

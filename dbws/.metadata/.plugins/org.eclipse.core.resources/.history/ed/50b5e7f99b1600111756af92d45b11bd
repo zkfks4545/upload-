@@ -1,0 +1,15 @@
+import java.sql.Connection;
+import java.sql.DriverManager;
+
+public class DBMain2 {
+	public static void main(String[] args) {
+		// db => 껍데기 3종셋트
+			// Interface	con, st, rs
+		
+		
+		Connection con = DriverManager.getConnection(url, "c##js1004", "js1004");
+		
+		
+		
+	}
+}

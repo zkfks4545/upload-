@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+		실행을 한번 (서버실행)
+		
+		zzz 코드수정 > 저장
+		
+		소스 수정 > 저장 > 새로고침 (브라우저)
+		ctrl + shift + r (캐시 비우고 새로고침)
+		js, css 적용이 용이하게 
+		( 캐시데이터가 남아있으면 수정사항이 반영이 안될수도 있기때문에 비우고 다시 로드시키기 위해서 )
+		
+		톰캣이 버그가 있을때(잘 안될때)
+		1. 캐시를 비우고 새로고침
+		2. 서버 재실행 (서버탭에 우클릭 restart)
+		3. tom 우클릭 clean
+		4. tom 실려있는것 지우고 재실행
+		5. 톰캣 경로 재설정 - 잡혀있는 경로가 어그러져 있을 가능성이 있음
+		--------------- 대부분은 여기서 해결됨 --------------------
+		6. 재부팅 (이클립스먼저 그 이후 컴퓨터도 재부팅)
+		7. 파일명 재설정
+		8. 프로젝트 설정 확인
+		9. 프로젝트 새로 생성
+		10. 워크스페이스 교체
+		....
+		--------------------------------------------------------
+		1. encountered 에러 = 어노테이션 에러
+		2. java.lang.classNotFoundException
+		   startup.Boostrap
+		   = 1. java compiler version		2. 이클립스 재부팅
+		   
+		3. already in user .. port
+		3-1. cmd 
+			 netstat -oan
+			 
+			 tasskill -f /pid	해당 프로세스 아이디
+		
+		
+
+</body>
+</html>

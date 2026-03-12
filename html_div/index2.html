@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .container {
+        border: 1px solid;
+        background-color: antiquewhite;
+        height: 2000px;
+        margin-top: 100px;
+      }
+
+      .nav {
+        background-color: black;
+        color: white;
+        font-size: 20pt;
+        display: flex;
+        position: sticky;
+        top: 0px;
+        z-index: 10;
+      }
+
+      .nav ul {
+        color: aliceblue;
+        text-align: center;
+        margin: 0 auto;
+      }
+      .nav ul li {
+        list-style: none;
+        display: inline-block;
+        background-color: brown;
+        width: 120px;
+      }
+
+      .content {
+        display: flex;
+        position: relative;
+      }
+
+      .d1 {
+        background-color: aqua;
+        width: 200px;
+        height: 200px;
+        border: 1px solid;
+      }
+      .d2 {
+        background-color: lime;
+        width: 200px;
+        height: 200px;
+        border: 1px solid;
+      }
+      .d3 {
+        background-color: violet;
+        width: 200px;
+        height: 200px;
+        border: 1px solid;
+      }
+      span {
+        background-color: aquamarine;
+      }
+      #div {
+        background-color: purple;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="div">div~~~~~~~~~~~~~~</div>
+    <span>span~~~~~~~~~~~~~</span>
+    <span>span~~~~~~~~~~~~~</span>
+    <div class="container">
+      <div class="nav">
+        <ul>
+          <li class="item">메뉴 1</li>
+          <li class="item">메뉴 2</li>
+          <li class="item">메뉴 3</li>
+          <li class="item">메뉴 4</li>
+        </ul>
+      </div>
+      <div class="content">
+        <div
+          style="position: relative; left: 100px; top: 100px; z-index: 3"
+          class="d1">
+          1
+        </div>
+        <div class="d2" style="z-index: 2">2</div>
+        <div
+          style="position: relative; bottom: 100px; right: 100px; z-index: 1"
+          class="d3">
+          3
+        </div>
+      </div>
+      <div class="content" style="position: relative">
+        <div class="d1">1</div>
+        <div
+          class="d2"
+          style="
+            z-index: 99;
+            background-color: crimson;
+            opacity: 0.8;
+            position: relative;
+            top: 0px;
+            left: -100px;
+          ">
+          2
+        </div>
+        <div class="d3">3</div>
+      </div>
+      <div class="content">
+        <div class="d1">1</div>
+        <div class="d2">2</div>
+        <div class="d3">3</div>
+      </div>
+    </div>
+  </body>
+</html>

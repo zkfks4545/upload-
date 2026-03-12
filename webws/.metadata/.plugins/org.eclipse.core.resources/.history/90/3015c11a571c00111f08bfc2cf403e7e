@@ -1,0 +1,30 @@
+<%@page import="com.js.attr.Result"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<% 
+	//값 받아서 쓰기 	계산X -> model
+	Result r = (Result) request.getAttribute("rr");
+%>
+    <h1>계산 결과22</h1>
+    
+    <div>
+        <div>거스름돈 : <%=-1*r.getEx()%></div>
+        <div>인삿말 : <%=r.getSay()%></div>
+    </div>
+    <hr>
+        <%=request.getParameter("price")%> <br>
+        <%=request.getParameter("money")%>
+        
+        <hr>
+        
+        1. 돈이 모자를때만 버튼이 나오게 [돈이 모자란데요?] 버튼을 누르면 output3.jsp에서 모자른 금액 안내
+        	tkdvnadl 10000원 내 5000원 	5000원이 모자라요~
+</body>
+</html>

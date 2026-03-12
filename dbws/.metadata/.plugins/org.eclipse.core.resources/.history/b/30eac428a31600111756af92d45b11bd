@@ -1,0 +1,35 @@
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.Statement;
+
+public class DBMain {
+	public static void main(String[] args) {
+		// db => 3종셋트
+						// db_test
+		// select (R) - cs
+		// insert (c)	/ update(U), delete(D) - rs불필요
+//												결과가 없어서
+		// st.executeQuery() => rs
+		// st.executeUpdate() = ??
+		
+		try {
+			String url = "jdbc:oracle:thin:@192.168.0.57:1521:xe";
+			String sql = "insert into db_test(db_test_seq.nextval, 'qwerty', 17)";
+			
+			Connection con = DriverManager.getConnection(url, "c##js1004", "js1004");
+			System.out.println("success");
+			
+			Statement st = con.createStatement();
+			st.executeUpdate(sql);
+			
+			
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
+		
+		
+		
+	}
+}

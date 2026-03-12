@@ -1,0 +1,17 @@
+package com.js.attr;
+
+// Java Bean
+//	VO, DTO, POJO
+public class Result {
+	
+	// 필드, 속성, 멤버변수, 인스턴스변수
+		// 결과에서 뭘 쓸지
+	private int price;
+	private int money;
+	private int ex;
+	private String sayString;
+	
+	
+	
+	
+}

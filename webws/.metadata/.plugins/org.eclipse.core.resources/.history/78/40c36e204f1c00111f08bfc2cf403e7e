@@ -1,0 +1,27 @@
+package com.js.attr;
+
+import javax.servlet.http.HttpServletRequest;
+
+public class Model {
+
+	public static void getExChange(HttpServletRequest request) {
+		// 1. 값
+		
+		int price = Integer.parseInt(request.getParameter("price"));
+		int money = Integer.parseInt(request.getParameter("money"));
+		
+		int ex = money - price;
+		
+		
+		String say = "여기 잔돈입니다!";
+		if (price == money) {
+			 say = "딱코 나이스!";
+		}else if (price > money) {
+			 say = "돈 더 가지고 오쇼";
+		}
+		
+		
+		
+		
+	}
+}

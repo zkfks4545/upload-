@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;BMI/src/main/webapp/img/180c32dc6ff519470.jpg&apos; to &apos;sample2.jpg&apos;" description="Rename resource &apos;180c32dc6ff519470.jpg&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="src/main/webapp/img/180c32dc6ff519470.jpg" name="sample2.jpg" stamp="1773110278237" updateReferences="true"/>
+</session>

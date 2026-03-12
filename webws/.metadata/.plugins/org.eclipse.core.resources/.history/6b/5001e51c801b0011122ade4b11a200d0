@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+    <form action="Type_output.jsp">
+    변환할값<input name="cal">
+    <h1>단위</h1>
+      <select name="addr">
+        <option>단위를 선택 하세요</option>
+        <option value="length">cm → inch</option>
+        <option value="place">m^2 → 평</option>
+        <option value="temp">화씨(C) → 섭씨(F)</option>
+        <option value="fast">km/h → mi/h</option>
+      </select>
+      <button>변환하기</button>
+      </form>
+</body>
+</html>

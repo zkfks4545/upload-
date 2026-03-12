@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Layout Only</title>
+    <!-- CSS 연결 -->
+    <link rel="stylesheet" href="project.css" />
+    <link rel="stylesheet" href="recipeArray.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <header class="top">
+        <div class="app-icon">
+          <img src="image-4.png" alt="app icon" />
+        </div>
+
+        <div class="title">
+          <h1>홈페이지 이름</h1>
+          <p>레시피 · 맛집 추천</p>
+        </div>
+      </header>
+
+      <!-- Sticky Nav -->
+      <div class="nav-wrap">
+        <nav class="nav">
+          <div class="nav-item">
+            <span>오늘 뭐 먹을래?</span>
+          </div>
+
+          <!-- 레시피 -->
+          <div class="nav-item recipe">
+            <span>레시피</span>
+
+            <div class="dropdown">
+              <button class="drop-item">양식</button>
+              <button class="drop-item">중식</button>
+              <button class="drop-item">일식</button>
+              <button class="drop-item">한식</button>
+            </div>
+          </div>
+
+          <div class="nav-item">
+            <span>맛집 지도</span>
+          </div>
+
+          <!-- 검색 -->
+          <div class="nav-item search">
+            <form class="search-box">
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="레시피/맛집 검색"
+              />
+              <button type="submit">검색</button>
+            </form>
+          </div>
+        </nav>
+      </div>
+      
+    <main class="stage">
+      <div class="detail-container">
+        <!-- 음식 이름 -->
+        <div class="card title-card">
+          <span id="food-name"></span>
+          <div id="food-meta" class="food-meta"></div>
+        </div>
+
+        <!-- 이미지 -->
+        <div class="card image-card">
+          <img id="food-image" alt="음식 이미지" />
+        </div>
+
+        <!-- 준비물 + 조리법 -->
+        <div class="content-grid">
+          <!-- 준비물 -->
+          <section class="card">
+            <div class="section-title">준비물</div>
+            <ul id="ingredients-list" class="text-list"></ul>
+          </section>
+
+          <!-- 조리법 -->
+          <section class="card">
+            <div class="section-title">조리법</div>
+            <ol id="steps-list" class="text-list"></ol>
+            <div id="tip-box" class="tip-box"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <aside class="sidebar">
+      <!-- 지도 -->
+      <section class="sidebar-card">
+        <div class="sidebar-title">지도</div>
+        <div id="restaurant-name" class="restaurant-name"></div>
+        <a id="map-link" target="_blank">
+          <img id="map-image" alt="약도" class="map-image" />
+        </a>
+      </section>
+
+      <!-- 비슷한 음식 -->
+      <section class="sidebar-card">
+        <div class="sidebar-title">비슷한 음식</div>
+        <div id="similar-list" class="similar-list"></div>
+      </section>
+    </aside>
+    <script src="recipe.js"></script>
+    <script>
+      // 테스트용 임시 데이터 (나중에 주석 해제하고 아래 하드코딩 삭제)
+      // const selectedMenu = JSON.parse(sessionStorage.getItem("selectedMenu"));
+      // if (!selectedMenu) location.href = "survey.html";
+
+      // 임시 고정값 (테스트 후 지울 것)
+      const stored = sessionStorage.getItem("selectedMenu");
+      const selectedMenu = stored ? JSON.parse(stored) : { id: 10 };
+
+      const recipe = recipes.find((r) => r.id === selectedMenu.id);
+
+      document.getElementById("food-name").textContent = recipe.recipeName;
+      document.getElementById("food-meta").textContent =
+        `종류: ${recipe.name} · 분류: ${recipe.cuisine}`;
+
+      const ulEl = document.getElementById("ingredients-list");
+      recipe.ingredients.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        ulEl.appendChild(li);
+      });
+
+      const olEl = document.getElementById("steps-list");
+      recipe.steps.forEach((step) => {
+        const li = document.createElement("li");
+        li.textContent = step;
+        olEl.appendChild(li);
+      });
+      document.getElementById("tip-box").textContent = "TIP: " + recipe.tip;
+
+      function goTo(id) {
+        sessionStorage.setItem("selectedMenu", JSON.stringify({ id: id }));
+        location.reload();
+      }
+
+      document.getElementById("food-image").src = recipe.foodImage;
+      document.getElementById("food-image").alt = recipe.recipeName;
+
+      const similarList = document.getElementById("similar-list");
+      recipe.similar.forEach((simId) => {
+        const simRecipe = recipes.find((r) => r.id === simId);
+        const div = document.createElement("div");
+        div.style.cssText =
+          "border: 1px solid rgba(0,0,0,0.14); border-radius: 14px; padding: 10px 12px; font-weight: 800; cursor: pointer;";
+        div.textContent = simRecipe.recipeName;
+        div.onclick = () => goTo(simId);
+        similarList.appendChild(div);
+      });
+
+      document.getElementById("map-link").href = recipe.restaurant.mapLink;
+      document.getElementById("map-image").src = recipe.restaurant.mapImage;
+      document.getElementById("map-image").alt =
+        recipe.restaurant.name + " 약도";
+      document.getElementById("restaurant-name").textContent =
+        "📍 " + recipe.restaurant.name;
+    </script>
+  </body>
+</html>

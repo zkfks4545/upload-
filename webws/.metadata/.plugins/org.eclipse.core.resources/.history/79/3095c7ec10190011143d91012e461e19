@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+		<form action="CheckBox">
+			<input type="checkbox" name="chk1">가
+			<input type="checkbox" name="chk2">나
+			<input type="checkbox" name="chk3">다
+			<input type="checkbox" name="chk4">라
+			<button>확인</button>
+		</form>
+</body>
+</html>

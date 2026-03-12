@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Layout Only</title>
+    <!-- CSS 연결 -->
+    <link rel="stylesheet" href="project.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <header class="top">
+        <div class="app-icon">
+          <img src="image-4.png" alt="app icon" />
+        </div>
+
+        <div class="title">
+          <h1>홈페이지 이름</h1>
+          <p>레시피 · 맛집 추천</p>
+        </div>
+      </header>
+
+      <!-- Sticky Nav -->
+      <div class="nav-wrap">
+        <nav class="nav">
+          <div class="nav-item">
+            <span>오늘 뭐 먹을래?</span>
+          </div>
+
+          <!-- 레시피 -->
+          <div class="nav-item recipe">
+            <span>레시피</span>
+
+            <div class="dropdown">
+              <button class="drop-item">양식</button>
+              <button class="drop-item">중식</button>
+              <button class="drop-item">일식</button>
+              <button class="drop-item">한식</button>
+            </div>
+          </div>
+
+          <div class="nav-item">
+            <span>맛집 지도</span>
+          </div>
+
+          <!-- 검색 -->
+          <div class="nav-item search">
+            <form class="search-box">
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="레시피/맛집 검색"
+              />
+              <button type="submit">검색</button>
+            </form>
+          </div>
+        </nav>
+      </div>
+
+      <main class="stage">CONTENT AREA (비워둠)</main>
+    </div>
+
+    <!-- JS 연결 -->
+    <script src="search.js"></script>
+  </body>
+</html>

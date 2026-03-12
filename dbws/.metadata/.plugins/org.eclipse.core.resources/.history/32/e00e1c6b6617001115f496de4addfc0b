@@ -1,0 +1,6 @@
+create table coffee_test(
+	c_no number(2) primary key,
+	c_name varchar2(30 char) not null,
+	c_price number(5) not null,
+	c_origin varchar2(20 char) not null,
+);

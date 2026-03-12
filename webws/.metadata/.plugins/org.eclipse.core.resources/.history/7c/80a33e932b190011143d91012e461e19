@@ -1,0 +1,149 @@
+package com.js.servlet;
+
+import java.io.IOException;
+import java.io.PrintWriter;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+@WebServlet("/Reg")
+public class Reg extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+       
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		
+	}
+
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		response.setCharacterEncoding("utf-8");
+		request.setCharacterEncoding("utf-8");
+		PrintWriter out = response.getWriter();
+		
+		out.print(htmlStringSt());
+		
+		out.print("<!DOCTYPE html>\r\n"
+				+ "<html>\r\n"
+				+ "  <head>\r\n"
+				+ "    <meta charset=\"UTF-8\" />\r\n"
+				+ "    <title>Insert title here</title>\r\n"
+				+ "  </head>\r\n"
+				+ "  <body>\r\n"
+				+ "    <form action=\"Reg\" method=\"post\">\r\n"
+				+ "      <div class=\"container\">\r\n"
+				+ "        <div class=\"items\">\r\n"
+				+ "          <div class=\"item1\">Name</div>\r\n"
+				+ "          <div class=\"item2\">\r\n"
+				+ "          </div>\r\n"
+				+ "        </div>\r\n"
+				+ "        <div class=\"items\">\r\n"
+				+ "          <div class=\"item1\">ID</div>\r\n"
+				+ "          <div class=\"item2\">\r\n"
+				+ "            <input name=\"id\" class=\"text-input\" />\r\n"
+				+ "          </div>\r\n"
+				+ "        </div>\r\n"
+				+ "        <div class=\"items\">\r\n"
+				+ "          <div class=\"item1\">PW</div>\r\n"
+				+ "          <div class=\"item2\">\r\n"
+				+ "            <input name=\"pw\" class=\"text-input\" />\r\n"
+				+ "          </div>\r\n"
+				+ "        </div>\r\n"
+				+ "        <div class=\"items\">\r\n"
+				+ "          <div class=\"item1\">Gender</div>\r\n"
+				+ "          <div class=\"item2\">\r\n"
+				+ "            <label> male<input type=\"radio\" name=\"gender\" value=\"male\" checked=\"checked\" /></label>\r\n"
+				+ "            <label> female<input type=\"radio\" name=\"gender\" value=\"female\"/> </label>\r\n"
+				+ "          </div>\r\n"
+				+ "        </div>\r\n"
+				+ "        <div class=\"items\">\r\n"
+				+ "          <div class=\"item1\">Addr</div>\r\n"
+				+ "          <div class=\"item2\">\r\n"
+				+ "            <select name=\"addr\">\r\n"
+				+ "              <option value=\"seoul\">Seoul</option>\r\n"
+				+ "              <option value=\"kyeonggi\">Kyeonggi</option>\r\n"
+				+ "              <option value=\"daejeon\">Daejeon</option>\r\n"
+				+ "              <option value=\"daegu\">Daegu</option>\r\n"
+				+ "              <option value=\"busan\" selected=\"selected\">Busan</option>\r\n"
+				+ "            </select>\r\n"
+				+ "          </div>\r\n"
+				+ "        </div>\r\n"
+				+ "        <div class=\"items inter\">\r\n"
+				+ "          <div class=\"item1\">Interest</div>\r\n"
+				+ "          <div class=\"item2 interest\">\r\n"
+				+ "            <div>\r\n"
+				+ "              <label\r\n"
+				+ "                ><input name=\"interest\" type=\"checkbox\" value=\"food\" />Food\r\n"
+				+ "              </label>\r\n"
+				+ "              <label\r\n"
+				+ "                ><input name=\"interest\" type=\"checkbox\" value=\"excer\" />Excer\r\n"
+				+ "              </label>\r\n"
+				+ "            </div>\r\n"
+				+ "            <div>\r\n"
+				+ "              <label\r\n"
+				+ "                ><input\r\n"
+				+ "                  name=\"interest\"\r\n"
+				+ "                  type=\"checkbox\"\r\n"
+				+ "                  value=\"develop\"\r\n"
+				+ "                />Develop\r\n"
+				+ "              </label>\r\n"
+				+ "              <label\r\n"
+				+ "                ><input name=\"interest\" type=\"checkbox\" value=\"travel\" />Travel\r\n"
+				+ "              </label>\r\n"
+				+ "            </div>\r\n"
+				+ "          </div>\r\n"
+				+ "        </div>\r\n"
+				+ "        <div class=\"items text\">\r\n"
+				+ "          <div class=\"item1\">Introduce</div>\r\n"
+				+ "          <div class=\"item2\">\r\n"
+				+ "            <textarea name=\"introduce\"></textarea>\r\n"
+				+ "          </div>\r\n"
+				+ "        </div>\r\n"
+				+ "      </div>\r\n"
+				+ "    </form>\r\n"
+				+ "  </body>\r\n"
+				+ "</html>");
+		
+		//		값 받기
+		String name = request.getParameter("name");
+		String id = request.getParameter("id");
+		String pw = request.getParameter("pw");
+		String gender = request.getParameter("gender");
+		String addr = request.getParameter("addr");
+		String[] inter = request.getParameterValues("interest");
+		String intro = request.getParameter("introduce");
+		
+//		콘솔에 다 출력
+		System.out.println(name);
+		System.out.println(id);
+		System.out.println(pw);
+		System.out.println(gender);
+		System.out.println(addr);
+		for (String string : inter) {
+			System.out.println(string);
+		}
+		System.out.println(intro);
+		
+		out.print(htmlStringEd());
+	}
+	
+	public String htmlStringSt() {
+		return """
+				<!DOCTYPE html>
+				<html>
+				<head>
+				<meta charset="UTF-8">
+				<title>Insert title here</title>
+				</head>
+				<body>
+				""";
+	}
+	
+	public String htmlStringEd() {
+		return """
+				</body>
+				</html>
+				""";
+	}
+}

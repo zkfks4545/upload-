@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      ul,
+      li {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      ul.my_menu > li {
+        background-color: antiquewhite;
+        display: inline-block;
+        width: 80px;
+        text-align: center;
+        padding: 5px 10px;
+        position: relative;
+      }
+      ul.my_menu > li ul.submenu {
+        position: absolute;
+        top: 35px;
+        left: 0;
+        display: none;
+      }
+
+      ul.my_menu > li:hover ul.submenu {
+        display: block;
+      }
+
+      ul.my_menu > li ul.submenu > li {
+        background-color: plum;
+        width: 80px;
+        padding: 5px 10px;
+      }
+
+      ul.my_menu > li ul.submenu > li:hover {
+        background-color: black;
+        color: lime;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <ul class="my_menu">
+        <li class="menu1">메뉴1</li>
+        <li class="menu2">
+          메뉴2
+          <ul class="menu2-s submenu">
+            <li>메뉴2-1</li>
+            <li>메뉴2-2</li>
+            <li>메뉴2-3</li>
+            <li>메뉴2-4</li>
+          </ul>
+        </li>
+        <li class="menu3">
+          메뉴3
+          <ul class="menu2-s submenu">
+            <li>메뉴3-1</li>
+            <li>메뉴3-2</li>
+            <li>메뉴3-3</li>
+            <li>메뉴3-4</li>
+          </ul>
+        </li>
+        <li class="menu4">메뉴4</li>
+      </ul>
+    </div>
+  </body>
+</html>

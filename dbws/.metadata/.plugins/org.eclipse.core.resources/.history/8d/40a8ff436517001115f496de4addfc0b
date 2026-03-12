@@ -1,0 +1,30 @@
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.Scanner;
+
+public class ConMain {
+	public static void main(String[] args) {
+		Connection con = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		
+		Scanner sc = new Scanner(System.in);
+		
+		try {
+			String url = "jdbc:oracle:thin:@192.168.0.57:1521:xe";
+			con = DriverManager.getConnection(url, "c##js1004", "js1004");
+			System.out.println("연결 성공");
+			
+			
+			System.out.println("검색할 이름을 입력(포함)");
+			String name = sc.next();
+			String sql = "select * from student_db where s_name like '%"+name +"%'";
+			pstmt = con.prepareStatement(sql);
+			rs = pstmt.executeQuery();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+}

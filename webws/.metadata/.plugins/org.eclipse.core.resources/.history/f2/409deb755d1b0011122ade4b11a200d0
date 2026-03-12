@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Insert title here</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f2f4f7;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+      }
+
+      form {
+        background: white;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        width: 300px;
+      }
+
+      form div {
+        margin-bottom: 15px;
+      }
+
+      input {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-sizing: border-box;
+      }
+
+      input:focus {
+        border-color: #4a90e2;
+        outline: none;
+      }
+
+      button {
+        width: 100%;
+        padding: 10px;
+        border: none;
+        background: #4a90e2;
+        color: white;
+        font-size: 16px;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #357abd;
+      }
+    </style>
+  </head>
+  <body>
+    <form action="login_output.jsp">
+      <div>
+        <div>ID : <input name="id" /></div>
+        <div>PW : <input name="pw" /></div>
+        <button>login</button>
+      </div>
+    </form>
+  </body>
+</html>

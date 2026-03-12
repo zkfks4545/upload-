@@ -1,0 +1,17 @@
+<%@page import="jdk.internal.org.jline.terminal.TerminalBuilder.SystemOutput"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<%
+	int x = Integer.getInteger(request.getParameter("x"));
+	String calc = request.getParameter("addr");
+	SystemOutput(calc);
+%>
+</body>
+</html>

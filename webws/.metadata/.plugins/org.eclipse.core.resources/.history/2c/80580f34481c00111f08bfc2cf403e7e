@@ -1,0 +1,7 @@
+package com.js.model2;
+
+//	M (Model) - 비즈니스 로직
+// 계산, 일, db
+public class M {
+	
+}

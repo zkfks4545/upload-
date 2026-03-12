@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Insert title here</title>
+  </head>
+  <body>
+    <!-- 20세 이상이면 "안녕하세요"
+     미만이면 "안녕"    h1써서 잘보이게
+    -->
+    <form action="say_hi.jsp">
+      나이 <input name="age" /> <br />
+      <button>확인</button>
+    </form>
+    <form action="addr_output.jsp">
+      <select name="addr">
+        <option value="서울">서울</option>
+        <option value="인천">인천</option>
+        <option value="경주">경주</option>
+        <option value="부산">부산</option>
+      </select>
+      <button>확인</button>
+    </form>
+    <!-- 선택한 스포츠들 다 나오게 -->
+    <form action="sport_output.jsp">
+      <input type="checkbox" name="sport" value="축구" />축구
+      <input type="checkbox" name="sport" value="농구" />농구
+      <input type="checkbox" name="sport" value="배드민턴" />배드민턴
+      <button>확인</button>
+    </form>
+  </body>
+</html>

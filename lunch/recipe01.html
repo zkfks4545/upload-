@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Layout Only</title>
+    <!-- CSS 연결 -->
+    <link rel="stylesheet" href="project.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <header class="top">
+        <div class="app-icon">
+          <img src="image-4.png" alt="app icon" />
+        </div>
+
+        <div class="title">
+          <h1>홈페이지 이름</h1>
+          <p>레시피 · 맛집 추천</p>
+        </div>
+      </header>
+
+      <!-- Sticky Nav -->
+      <div class="nav-wrap">
+        <nav class="nav">
+          <div class="nav-item">
+            <span>오늘 뭐 먹을래?</span>
+          </div>
+
+          <!-- 레시피 -->
+          <div class="nav-item recipe">
+            <span>레시피</span>
+
+            <div class="dropdown">
+              <button class="drop-item">양식</button>
+              <button class="drop-item">중식</button>
+              <button class="drop-item">일식</button>
+              <button class="drop-item">한식</button>
+            </div>
+          </div>
+
+          <div class="nav-item">
+            <span>맛집 지도</span>
+          </div>
+
+          <!-- 검색 -->
+          <div class="nav-item search">
+            <form class="search-box">
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="레시피/맛집 검색"
+              />
+              <button type="submit">검색</button>
+            </form>
+          </div>
+        </nav>
+      </div>
+
+      <main class="stage" style="display: block; padding: 18px">
+        <!-- 전체 레이아웃 -->
+        <div
+          style="
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            gap: 14px;
+          "
+        >
+          <!-- 1) 음식 이름 -->
+          <div
+            style="
+              background: #fff;
+              border: 1px solid rgba(0, 0, 0, 0.18);
+              border-radius: 16px;
+              padding: 14px 16px;
+              font-weight: 900;
+              font-size: 30px;
+            "
+          >
+            된장찌개
+            <div
+              style="
+                margin-top: 6px;
+                font-size: 20px;
+                font-weight: 700;
+                color: rgba(0, 0, 0, 0.55);
+              "
+            >
+              종류: 찌개 · 분류: 한식 · 탄수화물: 밥 · 조리방식: 국물 · 맵기: 2
+            </div>
+          </div>
+
+          <!-- 2) 이미지 영역 -->
+          <div
+            style="
+              background: #fff;
+              border: 1px solid rgba(0, 0, 0, 0.18);
+              border-radius: 18px;
+              min-height: 260px;
+              display: grid;
+              place-items: center;
+              font-weight: 900;
+              color: rgba(0, 0, 0, 0.45);
+            "
+          >
+            이미지 넣을 영역
+          </div>
+
+          <!-- 3) 준비물(좌) + 조리법(중앙) -->
+          <div
+            style="
+              display: grid;
+              grid-template-columns: 1fr 2fr;
+              gap: 14px;
+              align-items: start;
+            "
+          >
+            <!-- 준비물 -->
+            <section
+              style="
+                background: #fff;
+                border: 1px solid rgba(0, 0, 0, 0.18);
+                border-radius: 18px;
+                padding: 14px;
+              "
+            >
+              <div
+                style="font-weight: 900; font-size: 25px; margin-bottom: 10px"
+              >
+                준비물
+              </div>
+              <ul
+                style="
+                  margin: 0;
+                  padding-left: 18px;
+                  line-height: 1.9;
+                  font-size: 18px;
+                "
+              >
+                <li>시판 된장 2큰술</li>
+                <li>쌀뜨물(또는 생수) 2컵</li>
+                <li>다진 마늘 1/2작은술</li>
+                <li>육수용 멸치 4마리</li>
+                <li>애호박 1/2개</li>
+                <li>양파 1/4개</li>
+                <li>감자 1/2개</li>
+                <li>대파 1/4대</li>
+                <li>청양고추 1개</li>
+                <li>홍고추 1/2개</li>
+                <li>두부 1/2모</li>
+              </ul>
+            </section>
+
+            <!-- 조리법 -->
+            <section
+              style="
+                background: #fff;
+                border: 1px solid rgba(0, 0, 0, 0.18);
+                border-radius: 18px;
+                padding: 14px;
+              "
+            >
+              <div
+                style="font-weight: 900; font-size: 25px; margin-bottom: 10px"
+              >
+                조리법
+              </div>
+
+              <ol
+                style="
+                  margin: 0;
+                  padding-left: 18px;
+                  line-height: 1.9;
+                  font-size: 18px;
+                "
+              >
+                <li>
+                  애호박, 양파, 감자, 두부는 먹기 좋은 크기로 잘라주세요.
+                  청양고추, 홍고추, 대파는 어슷 썰어주세요.
+                </li>
+                <li>
+                  냄비에 육수용 멸치를 넣고 약불에서 2~3분 볶다가 쌀뜨물을 붓고
+                  끓여주세요.
+                </li>
+                <li>
+                  육수가 끓으면 감자를 1분간 끓이다가 양파, 애호박, 다진마늘,
+                  된장을 넣고 5분간 끓여주세요. 마지막으로 대파, 청양고추,
+                  홍고추, 두부를 넣고 1분간 끓여 완성해주세요.
+                </li>
+              </ol>
+
+              <!-- 아래쪽에 메모/팁 영역 (원하면 지워도 됨) -->
+              <div
+                style="
+                  margin-top: 12px;
+                  padding: 12px;
+                  border-radius: 14px;
+                  background: rgba(255, 122, 26, 0.1);
+                  border: 1px solid rgba(0, 0, 0, 0.1);
+                  font-weight: 700;
+                  color: rgba(0, 0, 0, 0.65);
+                  font-size: 18px;
+                "
+              >
+                TIP: 된장은 한 번에 다 넣기보다, 간을 보면서 조금씩 조절하면
+                실패 확률이 줄어요.
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+    <!-- ✅ container 밖: 오른쪽 고정 사이드바 -->
+    <aside
+      style="
+        position: fixed;
+        right: 24px;
+        top: 140px; /* 상단 네비/헤더 피해가게 */
+        width: 320px;
+        display: grid;
+        gap: 14px;
+        z-index: 999;
+      "
+    >
+      <!-- 지도 영역 -->
+      <section
+        style="
+          background: #fff;
+          border: 1px solid rgba(0, 0, 0, 0.18);
+          border-radius: 18px;
+          padding: 14px;
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+        "
+      >
+        <div style="font-weight: 900; font-size: 16px; margin-bottom: 10px">
+          지도
+        </div>
+        <div
+          style="
+            border: 1px dashed rgba(0, 0, 0, 0.25);
+            border-radius: 16px;
+            height: 260px;
+            display: grid;
+            place-items: center;
+            font-weight: 900;
+            color: rgba(0, 0, 0, 0.45);
+          "
+        >
+          지도 들어갈 공간
+        </div>
+      </section>
+
+      <!-- 비슷한 음식 -->
+      <section
+        style="
+          background: #fff;
+          border: 1px solid rgba(0, 0, 0, 0.18);
+          border-radius: 18px;
+          padding: 14px;
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+        "
+      >
+        <div style="font-weight: 900; font-size: 16px; margin-bottom: 10px">
+          비슷한 음식
+        </div>
+
+        <div style="display: grid; gap: 10px">
+          <div
+            style="
+              border: 1px solid rgba(0, 0, 0, 0.14);
+              border-radius: 14px;
+              padding: 10px 12px;
+              font-weight: 800;
+            "
+          >
+            비슷한 음식 1
+          </div>
+          <div
+            style="
+              border: 1px solid rgba(0, 0, 0, 0.14);
+              border-radius: 14px;
+              padding: 10px 12px;
+              font-weight: 800;
+            "
+          >
+            비슷한 음식 2
+          </div>
+          <div
+            style="
+              border: 1px solid rgba(0, 0, 0, 0.14);
+              border-radius: 14px;
+              padding: 10px 12px;
+              font-weight: 800;
+            "
+          >
+            비슷한 음식 3
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- JS 연결 -->
+    <script src="search.js"></script>
+  </body>
+</html>

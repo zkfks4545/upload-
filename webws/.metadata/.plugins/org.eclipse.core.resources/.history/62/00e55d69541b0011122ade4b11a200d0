@@ -1,0 +1,28 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Insert title here</title>
+  </head>
+  <body>
+
+    <%	//자바코드를 사용할 수 있는 공간
+		//  1. 값 받기
+    	String x = request.getParameter("xx");
+    	String y = request.getParameter("yy");
+    		
+    	int xx = Integer.parseInt(x);
+    	int yy = Integer.parseInt(y);
+    	
+    	int hap = xx + yy;
+    	int cha = xx - yy;
+    	int gop = xx * yy;
+    	
+    	
+    %>
+    
+        
+  </body>
+</html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        background-color: antiquewhite;
+        min-height: 100vh;
+      }
+      .box {
+        border: 1px solid;
+        height: 600px;
+        width: 600px;
+        position: relative;
+      }
+
+      @keyframes rotate {
+        from {
+          transform: rotateX(0deg);
+        }
+        to {
+          transform: rotateX(360deg);
+        }
+      }
+      .box2 {
+        border: 1px solid blue;
+        height: 400px;
+        width: 400px;
+        margin: 100px;
+        position: relative; /* 필수: 자식 absolute 기준 */
+        animation: rotate 20s infinite linear;
+        transform: rotate(360deg);
+        transform-origin: center;
+        /* animation-name: rotate;
+        animation-duration: 3s;
+        animation-iteration-count: infinite; */
+      }
+
+      .d1 {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 1; /* 맨뒤 */
+        background-color: aqua;
+        width: 200px;
+        height: 200px;
+        border: 1px solid;
+        font-size: 40pt;
+        font: optional;
+        text-align: center;
+      }
+
+      .d2 {
+        position: absolute;
+        top: 66px;
+        left: 66px;
+        z-index: 2;
+        background-color: lime;
+        width: 200px;
+        height: 200px;
+        border: 1px solid;
+        font-size: 40pt;
+        font: optional;
+        text-align: center;
+      }
+
+      .d3 {
+        position: absolute;
+        top: 133px;
+        left: 133px;
+        z-index: 3;
+        background-color: violet;
+        width: 200px;
+        height: 200px;
+        border: 1px solid;
+        font-size: 40pt;
+        font: optional;
+        text-align: center;
+      }
+
+      .d4 {
+        position: absolute;
+        top: 200px;
+        right: 0; /* 오른쪽 끝 딱 맞춤 */
+        z-index: 4; /* 맨앞 */
+        background-color: orange;
+        width: 200px;
+        height: 200px;
+        border: 1px solid;
+        font-size: 40pt;
+        font: optional;
+        text-align: center;
+      }
+      nav {
+        background-color: black;
+        color: white;
+        text-align: center;
+        position: sticky;
+        height: 50px;
+        top: 0;
+        z-index: 99;
+      }
+      .items {
+        display: flex;
+        border: 1px solid blue;
+      }
+      .item {
+        background-color: tomato;
+        border: 1px solid;
+        width: 200px;
+        height: 200px;
+        text-align: center;
+        font-size: 40pt;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <nav class="nav">nav</nav>
+      <main>
+        <div class="container">
+          <div class="items">
+            <div class="item">A</div>
+            <div class="item">B</div>
+          </div>
+          <div class="items">
+            <div class="item">A</div>
+            <div class="item">B</div>
+          </div>
+          <div class="items">
+            <div class="item">C</div>
+            <div class="item">D</div>
+          </div>
+          <div class="box">
+            <div class="box2">
+              <div class="d1">1</div>
+              <div class="d2">2</div>
+              <div class="d3">3</div>
+              <div class="d4">4</div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

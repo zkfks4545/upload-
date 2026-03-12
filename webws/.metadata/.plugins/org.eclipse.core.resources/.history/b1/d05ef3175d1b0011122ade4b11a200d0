@@ -1,0 +1,16 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Insert title here</title>
+  </head>
+  <body>
+    <form action="login_output.jsp">
+      <div>
+        <div> ID : <input name="id"></div>
+        <div> PW : <input name="pw"></div>
+        <div>
+      </div>
+    </form>
+  </body>
+</html>

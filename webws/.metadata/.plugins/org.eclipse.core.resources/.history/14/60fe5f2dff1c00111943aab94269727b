@@ -1,0 +1,18 @@
+package com.js.pay;
+
+import javax.servlet.http.HttpServletRequest;
+
+public class Model {
+
+	public static void calc(HttpServletRequest request) {
+		// 1. 값
+		int earn = Integer.parseInt(request.getParameter("earn"));
+		int spent = Integer.parseInt(request.getParameter("spend"));
+		
+		System.out.println(earn);
+		System.out.println(spent);
+		
+		
+	}
+
+}

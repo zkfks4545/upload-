@@ -1,0 +1,23 @@
+package com.js.attr;
+
+import javax.servlet.http.HttpServletRequest;
+
+public class Model {
+
+	public static void getExChange(HttpServletRequest request) {
+		// 1. 값
+		
+		int price = Integer.parseInt(request.getParameter("price"));
+		int money = Integer.parseInt(request.getParameter("money"));
+		
+		int ex = money - price;
+		
+		if (price == money) {
+			String sayString = "毎度あり";
+		}
+		
+		
+		
+		
+	}
+}

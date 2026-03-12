@@ -1,0 +1,11 @@
+
+public class DBMain {
+	public static void main(String[] args) {
+		// db => 3종셋트
+						// db_test
+		// select (R)
+		// insert (c)
+		
+		
+	}
+}

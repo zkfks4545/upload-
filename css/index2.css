@@ -1,0 +1,24 @@
+a {
+  color: red;
+  font-size: 15px;
+}
+
+a,
+p {
+  background-color: rgb(141, 141, 141);
+}
+
+p,
+a2 {
+  color: #8e4e9b;
+  font-size: 40px;
+}
+
+input {
+  width: 100px;
+  height: 50px;
+  background-color: aliceblue;
+  border-width: 10px;
+  border-radius: 30px;
+  font-size: 30px;
+}

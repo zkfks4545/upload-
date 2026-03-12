@@ -1,0 +1,39 @@
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+public class SelectMain {
+	public static void main(String[] args) throws SQLException {
+//		모든커피조회
+		
+//		껍데기 3종 con, pstmt, rs
+		
+		String url = "jdbc:oracle:thin:@192.168.0.57:1521:xe";
+		
+		Connection con = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		
+		con = DriverManager.getConnection(url, "c##js1004", "js1004");
+		try {
+			System.out.println("연결 성공");
+			String sql = "select * from coffee_test";
+			pstmt = con.prepareStatement(sql);
+			rs = pstmt.executeQuery();
+			
+			while(rs.next()) {
+				System.out.printf("%d]%s - %d원[%s]\n",rs.getInt(1), rs.getString(2), rs.getInt(3), rs.getString(4));
+			}
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		} finally {
+			rs.close();
+			pstmt.close();
+			con.close();
+		}
+		
+	}
+}

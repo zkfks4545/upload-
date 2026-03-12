@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Insert title here</title>
+    <link rel="stylesheet" href="bmi.css" />
+  </head>
+  <body>
+    <form action="BMI_output.jsp" method="post">
+      <div class="container">
+        <div class="title">BMI 계산기</div>
+        <div class="items">
+          <div class="item1">이름</div>
+          <div class="item2">
+            <input name="name" class="text-input" />
+          </div>
+        </div>
+        <div class="items">
+          <div class="item1">키(cm)</div>
+          <div class="item2">
+            <input name="height" class="text-input" />
+          </div>
+        </div>
+        <div class="items">
+          <div class="item1">체중(KG)</div>
+          <div class="item2">
+            <input name="weight" class="text-input" />
+          </div>
+        </div>
+        <div class="items item3">
+          <div class="button"><button>계산</button></div>
+        </div>
+      </div>
+    </form>
+  </body>
+</html>

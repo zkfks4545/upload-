@@ -1,0 +1,42 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+    <h1>second page~</h1>
+    <%
+        // 1.값
+        int aa = Integer.parseInt(request.getParameter("a"));
+    	int bb = Integer.parseInt(request.getParameter("b"));
+    	
+    	int cc = aa + bb;
+    	request.setAttribute("ccc", cc);
+    	
+    	/*
+    	(1). parameter
+    		html에서 만든 값 - input name / url(get요청시 만든 문자열)
+    		자료형 String, String[] _chkbox할때
+    		그런 값이 request 객체에 실려서 전송
+    		
+    	(2). attribute
+    		java에서 만든 값
+    		Object(java의 최상위 객체 / 모든 값을 받아올 수 있음)
+    		request 객체에 실려서 전송
+    		
+    	
+    	*/
+    	
+    	
+    	
+    	
+    	
+    	
+    	
+    	
+    %>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+		<!-- 
+			결과구조 1. 동일하게. (선택한 연산 결과만 나오게)
+		 -->
+		<form action="Calc">
+			<input name="x"> <br>
+			<p>
+			<input type="checkbox" name="oper" value="">+
+			<input type="checkbox" name="oper" value="">-
+			<input type="checkbox" name="oper" value="">/
+			<input type="checkbox" name="oper" value="">*
+			</p>
+			<input name="y"> <br>
+			
+		
+		</form>
+		
+		
+
+</body>
+</html>

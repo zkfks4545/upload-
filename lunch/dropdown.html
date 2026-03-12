@@ -1,0 +1,38 @@
+<div class="nav-item recipe" onclick="location.href = 'search.html'">
+  <span>레시피</span>
+
+  <div class="dropdown">
+    <button
+      class="drop-item"
+      onclick="
+        event.stopPropagation();
+        location.href = 'search.html?q=양식';
+      ">
+      양식
+    </button>
+    <button
+      class="drop-item"
+      onclick="
+        event.stopPropagation();
+        location.href = 'search.html?q=중식';
+      ">
+      중식
+    </button>
+    <button
+      class="drop-item"
+      onclick="
+        event.stopPropagation();
+        location.href = 'search.html?q=일식';
+      ">
+      일식
+    </button>
+    <button
+      class="drop-item"
+      onclick="
+        event.stopPropagation();
+        location.href = 'search.html?q=한식';
+      ">
+      한식
+    </button>
+  </div>
+</div>

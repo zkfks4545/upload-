@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <button>Click me!</button>
+    <br />
+    <!-- 
+        - 상대경로 (.html) 기준
+                801호가 어디? => 옆 강의장
+
+
+        - 절대경로 (시작점) 기준
+                -> 서울 종로 코아빌딩 8층 801호
+
+        .. : 한단계 위로
+        .  : 현재폴더
+        /  : 거기에
+    
+    -->
+    <img
+      width="500px"
+      src="https://calibearprints.com/cdn/shop/products/anya-heh.jpg?v=1664305042&width=1946"
+      alt="Sample Image" />
+    <img width="500px" src="anya-heh.webp" alt="" />
+    <img src="../32dd11371f8713e487f8aa24064fb29b.jpg" alt="" />
+
+    <video width="500px" height="750px" controls autoplay muted loop>
+      <source src="206294_medium.mp4" type="video/mp4" />
+    </video>
+
+    <iframe
+      width="937"
+      height="742"
+      src="https://www.youtube.com/embed/mBw3qzf4s18?si=hjjJtgyyDN1ZjUFN&autoplay=1&mute=1&loop=1&playlist=mBw3qzf4s18"
+      frameborder="0"
+      allow="
+        accelerometer;
+        autoplay;
+        clipboard-write;
+        encrypted-media;
+        gyroscope;
+        picture-in-picture;
+        web-share;
+      "
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen></iframe>
+  </body>
+</html>

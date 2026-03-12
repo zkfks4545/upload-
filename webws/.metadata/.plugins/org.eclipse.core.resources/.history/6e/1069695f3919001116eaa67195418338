@@ -1,0 +1,48 @@
+package com.js.fileupload;
+
+import java.io.IOException;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+import com.oreilly.servlet.MultipartRequest;
+import com.oreilly.servlet.multipart.DefaultFileRenamePolicy;
+
+@WebServlet("/FileUpload")
+public class FileUpload extends HttpServlet {
+	private static final long serialVersionUID = 1L;
+       
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		response.getWriter().append("Served at: ").append(request.getContextPath());
+	}
+
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		
+		
+//		1. 저장경로(로컬, 실제 서버경로)
+		String savePath = "C:\\Users\\soldesk\\Desktop\\testdwpt";
+		String realsavePath = request.getServletContext().getRealPath("imgFile");
+		
+		System.out.println(savePath);
+		System.out.println(realsavePath);
+		
+//		2. 파일 처리 (객체 생성 만으로도 업로드 기능 처리 끝)
+		MultipartRequest mr = new MultipartRequest(request, savePath,
+					30*1024*1024,		//30mb 파일 최대 허용 용량
+					"utf-8",			// req.setChara
+					new DefaultFileRenamePolicy()
+				);
+		
+//		1.값 받기
+		
+		String name = request.getParameter("name");
+		System.out.println(name);
+		
+		String pic = request.getParameter("pic");
+		String etc = request.getParameter("etc");
+		System.out.println(pic+etc);
+	}
+
+}

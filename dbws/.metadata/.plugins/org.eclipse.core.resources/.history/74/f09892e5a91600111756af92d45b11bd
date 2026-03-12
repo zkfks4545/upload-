@@ -1,0 +1,27 @@
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.Statement;
+
+public class DBMain3_insert {
+	public static void main(String[] args) throws SQLException {
+		// snack 과자 추가하기
+		
+		// db => 껍데기3종셋트 rs x
+		
+		Connection con = null;
+		Statement st = null;
+		
+		String url = "";
+		
+		try {
+			con = DriverManager.getConnection(url, "c##js1004", "js1004");
+			st = con.createStatement();
+		} catch (Exception e) {
+			e.printStackTrace();
+		} finally {
+			st.close();
+			con.close();
+		}
+	}
+}

@@ -1,0 +1,33 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<%
+	int x = Integer.parseInt(request.getParameter("cal"));
+	String calc = request.getParameter("addr");
+	String result ="";
+	double rs;
+	switch(calc){
+	case "length":
+		rs = x/2.54;%>
+		
+	<%	break;
+	case "place":
+		rs = x/3.306;
+		break;
+	case "temp":
+		rs = (x*1.8)+32;
+		break;
+	case "fast":
+		rs = x/1.609;
+		break;
+	}
+	
+%>
+</body>
+</html>

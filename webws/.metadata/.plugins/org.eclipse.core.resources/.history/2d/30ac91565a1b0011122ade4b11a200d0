@@ -1,0 +1,13 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Insert title here</title>
+  </head>
+  <body>
+    <form action="oddEven_output.jsp">
+      num : <input />
+      <button>홀? 짝?</button>
+    </form>
+  </body>
+</html>

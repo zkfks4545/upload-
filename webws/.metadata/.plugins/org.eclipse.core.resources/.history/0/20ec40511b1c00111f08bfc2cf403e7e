@@ -1,0 +1,21 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<%
+	// 1. 값 받기
+			String n = request.getParameter("name");
+			String i = request.getParameter("id");
+			String p = request.getParameter("pw");
+			String g = request.getParameter("gender");
+			String a = request.getParameter("addr");
+			String[] inter = request.getParameterValues("interest");
+			String intro = request.getParameter("introduce");
+	%>
+</body>
+</html>
