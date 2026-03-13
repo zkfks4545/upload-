@@ -162,7 +162,7 @@
              Note: The pattern used is equivalent to using pattern="common" -->
         <Valve className="org.apache.catalina.valves.AccessLogValve" directory="logs" pattern="%h %l %u %t &quot;%r&quot; %s %b" prefix="localhost_access_log" suffix=".txt"/>
 
-      <Context docBase="C:\kim\webws\.metadata\.plugins\org.eclipse.wst.server.core\tmp0\wtpwebapps\ROOT" path="" reloadable="false"/><Context docBase="C:\kim\webws\.metadata\.plugins\org.eclipse.wst.server.core\tmp0\wtpwebapps\12_Attr" path="/12_Attr" reloadable="true" source="org.eclipse.jst.jee.server:12_Attr"/><Context docBase="C:\kim\webws\.metadata\.plugins\org.eclipse.wst.server.core\tmp0\wtpwebapps\10_PageTrans" path="/10_PageTrans" reloadable="true" source="org.eclipse.jst.jee.server:10_PageTrans"/></Host>
+      <Context docBase="C:\kim\webws\.metadata\.plugins\org.eclipse.wst.server.core\tmp0\wtpwebapps\ROOT" path="" reloadable="false"/><Context docBase="C:\kim\webws\.metadata\.plugins\org.eclipse.wst.server.core\tmp0\wtpwebapps\12_Attr" path="/12_Attr" reloadable="true" source="org.eclipse.jst.jee.server:12_Attr"/><Context docBase="C:\kim\webws\.metadata\.plugins\org.eclipse.wst.server.core\tmp0\wtpwebapps\10_PageTrans" path="/10_PageTrans" reloadable="true" source="org.eclipse.jst.jee.server:10_PageTrans"/><Context docBase="C:\kim\webws\.metadata\.plugins\org.eclipse.wst.server.core\tmp0\wtpwebapps\BMI" path="/BMI" reloadable="true" source="org.eclipse.jst.jee.server:BMI"/></Host>
     </Engine>
   </Service>
 </Server>

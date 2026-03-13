@@ -1,0 +1,71 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Insert title here</title>
+    <link rel="stylesheet" href="bmi.css" />
+  </head>
+  <body>
+    <form action="BMI_output.jsp" method="post" enctype="multipart/form-data">
+      <div class="container">
+        <div class="title">BMI 계산기</div>
+        <div class="items">
+          <div class="item1">이름</div>
+          <div class="item2">
+            <input name="name" class="text-input" />
+          </div>
+        </div>
+        <div class="items">
+          <div class="item1">키(cm)</div>
+          <div class="item2">
+            <input name="height" class="text-input" />
+          </div>
+        </div>
+        <div class="items">
+          <div class="item1">체중(KG)</div>
+          <div class="item2">
+            <input name="weight" class="text-input" />
+          </div>
+        </div>
+        <div class="items">
+          <div class="item1">사진</div>
+
+          <div class="item2">
+            <!-- 샘플 이미지 -->
+            <img
+              src="img/sample.jpg"
+              id="preview"
+              class="upload-img"
+              onclick="document.getElementById('pic').click()" />
+
+            <!-- 실제 파일 선택 (숨김) -->
+            <input
+              type="file"
+              name="pic"
+              id="pic"
+              accept="image/*"
+              style="display: none"
+              onchange="previewImage(event)" />
+          </div>
+        </div>
+        <div class="items item3">
+          <div class="button"><button>계산</button></div>
+        </div>
+      </div>
+    </form>
+  </body>
+  <script>
+    function previewImage(event) {
+      const file = event.target.files[0]; // 선택한 파일
+      if (file) {
+        const reader = new FileReader();
+
+        reader.onload = function (e) {
+          document.getElementById("preview").src = e.target.result; // 이미지 변경
+        };
+
+        reader.readAsDataURL(file); // 브라우저가 이미지 읽음
+      }
+    }
+  </script>
+</html>
